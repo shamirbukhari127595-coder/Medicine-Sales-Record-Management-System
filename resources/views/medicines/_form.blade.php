@@ -1,0 +1,5 @@
+@if($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+<div class="mb-3"><label class="form-label">Medicine Name *</label><input name="name" class="form-control" maxlength="150" required value="{{ old('name',$medicine->name) }}"></div>
+<div class="row"><div class="col-md-6 mb-3"><label class="form-label">Brand</label><input name="brand" class="form-control" maxlength="120" value="{{ old('brand',$medicine->brand) }}"></div><div class="col-md-6 mb-3"><label class="form-label">Category</label><input name="category" class="form-control" maxlength="100" value="{{ old('category',$medicine->category) }}"></div></div>
+<div class="mb-3"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="3">{{ old('description',$medicine->description) }}</textarea></div>
+<button class="btn btn-dark">Save Medicine</button> <a href="{{ route('medicines.index') }}" class="btn btn-outline-secondary">Cancel</a>

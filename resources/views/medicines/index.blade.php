@@ -1,0 +1,6 @@
+@extends('layouts.app') @section('title','Medicines')
+@section('content')<div class="d-flex justify-content-between align-items-center mb-3"><div><h2 class="page-title mb-1">Medicine Catalogue</h2><p class="text-muted mb-0">Maintain the list of medicines sold by the pharmacy.</p></div><a href="{{ route('medicines.create') }}" class="btn btn-dark">+ Add Medicine</a></div>
+<div class="card p-3"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Medicine</th><th>Brand</th><th>Category</th><th>Actions</th></tr></thead><tbody>
+@forelse($medicines as $medicine)<tr><td class="fw-semibold">{{ $medicine->name }}</td><td>{{ $medicine->brand ?: '—' }}</td><td>{{ $medicine->category ?: '—' }}</td><td><div class="d-flex gap-2"><a href="{{ route('medicines.edit',$medicine) }}" class="btn btn-sm btn-outline-primary">Edit</a><form method="POST" action="{{ route('medicines.destroy',$medicine) }}" onsubmit="return confirm('Delete this medicine?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Delete</button></form></div></td></tr>
+@empty<tr><td colspan="4" class="text-center text-muted">No medicines added.</td></tr>@endforelse
+</tbody></table></div>{{ $medicines->links() }}</div>@endsection

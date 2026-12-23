@@ -1,0 +1,57 @@
+Build a complete, beginner-friendly, fully functional Laravel web application named “Medicine Sales Record Management System” for a pharmacy, based on the following specification.
+
+TECH STACK
+- Laravel 12, PHP 8.2+, MySQL/MariaDB, Blade templates, Bootstrap 5.
+- Use standard Laravel MVC structure, Eloquent ORM, migrations, named routes, resource controllers, CSRF protection, server-side validation, and clean readable code.
+- The project must run locally using Laragon on Windows.
+- Use a clean white/light theme with black and dark-grey text. Avoid dark themes.
+- Currency: Indian Rupees (₹). Dates should be easy to read.
+- Do not use React, Vue, Node, Python, or a separate API.
+
+PROJECT DESCRIPTION
+Create an application for recording medicine sales at a pharmacy. Every sale contains invoice number, medicine, quantity sold, unit price, sale date, optional customer/prescription reference, and calculated total amount. Users can add, view, edit, and delete sales records. Validate quantity and price, calculate total amount, and filter records by date or medicine.
+
+MILESTONE 1 — ANALYSIS AND DESIGN
+1. Explain the problem statement and project scope.
+2. Define modules:
+   - Dashboard
+   - Medicine Catalogue
+   - Medicine Sales Records
+   - Search and Date/Medicine Filters
+3. Design normalized tables:
+   - medicines: id, name, brand, category, description, timestamps
+   - sales: id, invoice_number unique, medicine_id FK, quantity, unit_price decimal, sale_date, customer_reference nullable, total_amount decimal, timestamps
+4. Show required fields and validation rules.
+5. Describe page/navigation design and route names.
+
+MILESTONE 2 — IMPLEMENTATION
+1. Provide complete Laravel project source with exact file paths.
+2. Create migrations and Eloquent models for Medicine and Sale.
+3. Implement one-to-many relationship: Medicine hasMany Sales; Sale belongsTo Medicine.
+4. Implement controllers and resource routes for medicines and sales.
+5. Implement Blade templates for dashboard, index, create, edit, and show pages.
+6. Sales CRUD must work end-to-end.
+7. Medicine CRUD must work end-to-end so medicines can be selected in a sale form.
+8. Validate:
+   - invoice_number required, string, max 50, unique
+   - medicine_id required and exists in medicines
+   - quantity required, integer, minimum 1
+   - unit_price required, numeric, minimum 0.01
+   - sale_date required, valid date
+   - customer_reference optional, string, max 150
+9. Calculate total_amount on the server as quantity * unit_price. Never trust a total sent by the browser. Show a live client-side preview only as a convenience.
+10. Add filtering by medicine and from/to sale date; allow invoice-number search.
+11. Handle errors, empty states, success messages, pagination, and deletion confirmation.
+12. Prevent deletion of medicines linked to sales.
+13. Seed a few sample medicines.
+14. Keep code simple, commented where helpful, and suitable for a BCA student.
+
+MILESTONE 3 — FINAL SUBMISSION
+1. Include a README with setup instructions for Laragon, database configuration, migrations, seeding, and local run command.
+2. Include a .env.example but never include real credentials or APP_KEY.
+3. Include a .gitignore and instructions for pushing to GitHub.
+4. Include a testing checklist and verify routes, migrations, validation, CRUD, calculations, and filters.
+5. Do not claim tests passed unless actually run.
+
+DELIVERABLE
+Return a complete project folder and ZIP archive. Include all source files needed to install and run the project. If dependencies are not bundled, clearly explain the Composer install step. Do not omit code or provide placeholder controllers/views.
